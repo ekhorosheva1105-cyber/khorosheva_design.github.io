@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Елена Хорошева — визуальный портфель</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EFEDE6;
+    --paper-alt:#E4E0D2;
+    --ink:#17211E;
+    --ink-soft:#4B554F;
+    --teal:#1F5C54;
+    --teal-dark:#123430;
+    --amber:#E8A33D;
+    --brick:#B8472A;
+    --line:#D2CCB9;
+    --radius:16px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:'Manrope',sans-serif;font-size:16px;line-height:1.55;
+  }
+  h1,h2,h3{font-family:'Unbounded',sans-serif;margin:0;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(239,237,230,0.92);backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .nav-name{font-family:'Unbounded';font-weight:700;font-size:15px;letter-spacing:.02em;}
+  .nav-links{display:flex;gap:24px;list-style:none;margin:0;padding:0;}
+  .nav-links a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding-bottom:4px;border-bottom:2px solid transparent;}
+  .nav-links a:hover{border-color:var(--amber);}
+
+  .hero{padding:72px 0 56px;}
+  .eyebrow{
+    font-family:'JetBrains Mono';font-size:13px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--teal);font-weight:600;margin-bottom:16px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:2px;background:var(--brick);display:inline-block;}
+  .hero h1{font-size:clamp(32px,4.6vw,50px);font-weight:900;line-height:1.1;letter-spacing:-.01em;max-width:780px;}
+  .hero h1 span{color:var(--teal);}
+  .hero p.lead{font-size:17.5px;color:var(--ink-soft);max-width:620px;margin:20px 0 30px;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;padding:14px 24px;border-radius:100px;
+    font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn-primary{background:var(--teal);color:#fff;}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(31,92,84,.28);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--brick);}
+
+  section{padding:52px 0;}
+  .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;}
+  .sec-head .idx{font-family:'JetBrains Mono';color:var(--brick);font-weight:600;font-size:14px;}
+  .sec-head h2{font-size:26px;font-weight:800;}
+  .sec-sub{color:var(--ink-soft);max-width:600px;margin:0 0 32px;font-size:15px;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .gallery.wide{grid-template-columns:repeat(2,1fr);}
+  .gcard{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+    transition:box-shadow .18s ease, transform .18s ease;text-decoration:none;color:var(--ink);display:block;
+  }
+  .gcard:hover{box-shadow:0 18px 36px rgba(23,33,30,.12);transform:translateY(-4px);}
+  .gcard .thumb{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--paper-alt);}
+  .gcard.wide .thumb{aspect-ratio:16/9;}
+  .gcard .body{padding:18px 20px 20px;}
+  .gcard .role{
+    font-family:'JetBrains Mono';font-size:11px;text-transform:uppercase;letter-spacing:.03em;
+    color:var(--teal);font-weight:700;margin-bottom:6px;
+  }
+  .gcard h3{font-size:17px;font-weight:700;margin-bottom:6px;}
+  .gcard p{font-size:13.5px;color:var(--ink-soft);margin:0;}
+  .gcard .go{margin-top:12px;font-family:'JetBrains Mono';font-size:12.5px;font-weight:700;color:var(--teal);}
+
+  footer{
+    background:var(--teal-dark);color:#F3F1E8;padding:64px 0 36px;margin-top:24px;
+  }
+  footer .eyebrow{color:var(--amber);}
+  footer .eyebrow::before{background:var(--amber);}
+  footer h2{color:#fff;font-size:28px;font-weight:800;max-width:520px;}
+  .contact-grid{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px;margin-top:28px;}
+  .contact-links{display:flex;flex-direction:column;gap:10px;font-size:15px;}
+  .contact-links a{color:#F3F1E8;text-decoration:none;border-bottom:1px solid rgba(243,241,232,.35);}
+  .contact-links a:hover{border-color:var(--amber);color:var(--amber);}
+  .foot-note{margin-top:48px;padding-top:20px;border-top:1px solid rgba(243,241,232,.15);font-size:12.5px;color:#9EAEA7;font-family:'JetBrains Mono';}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease, transform .5s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+  @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none;}}
+
+  @media (max-width:900px){
+    .gallery{grid-template-columns:repeat(2,1fr);}
+    .gallery.wide{grid-template-columns:1fr;}
+  }
+  @media (max-width:600px){
+    .gallery{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-name">ЕЛЕНА ХОРОШЕВА</div>
+    <ul class="nav-links">
+      <li><a href="#work">Работы</a></li>
+      <li><a href="#contact">Контакты</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">визуальный портфель · брендированный контент</div>
+    <h1>Довожу идею до готового <span>визуала</span> — от эскиза до полиграфии</h1>
+    <p class="lead">Упаковка, анонсы продуктов, книги рецептов, наружная реклама, email-рассылки и календари — визуальные материалы, разработанные с дизайнерами и иллюстраторами под моим руководством.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://drive.google.com/file/d/10gIhk5_PiZMHaBp9HhFW4CBoh81__CVJ/view?usp=drive_link" target="_blank" rel="noopener">Скачать резюме (PDF) →</a>
+      <a class="btn btn-ghost" href="#contact">Написать</a>
+    </div>
+  </div>
+</header>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">01</span><h2>Упаковка и полиграфия</h2></div>
+    <p class="sec-sub">Постановка ТЗ дизайнерам, утверждение макетов, контроль качества печати.</p>
+    <div class="gallery">
+
+      <a class="gcard reveal" href="https://disk.yandex.ru/d/hi40_wRtKUr4bg" target="_blank" rel="noopener">
+        <img class="thumb" src="https://i.ibb.co/qM0cM8Tg/image.jpg" alt="Дизайн упаковки">
+        <div class="body">
+          <div class="role">Роль: постановка ТЗ, утверждение макета</div>
+          <h3>Дизайн упаковки</h3>
+          <p>Упаковка для бытовой техники под собственной торговой маркой</p>
+          <div class="go">Смотреть все примеры →</div>
+        </div>
+      </a>
+
+      <a class="gcard reveal" href="https://disk.yandex.ru/d/BHTKx6oOfGZNOQ" target="_blank" rel="noopener">
+        <img class="thumb" src="https://i.ibb.co/SDMLv9pW/image.jpg" alt="Наружная реклама">
+        <div class="body">
+          <div class="role">Роль: постановка ТЗ, утверждение макета</div>
+          <h3>Наружная реклама</h3>
+          <p>Билборды и печатные рекламные материалы</p>
+          <div class="go">Смотреть все примеры →</div>
+        </div>
+      </a>
+
+      <a class="gcard reveal" href="https://disk.yandex.ru/i/JRTVgLVIXhkfLg" target="_blank" rel="noopener">
+        <img class="thumb" src="https://i.ibb.co/jZVwYfwt/image.jpg" alt="Календари">
+        <div class="body">
+          <div class="role">Роль: постановка ТЗ, утверждение макета</div>
+          <h3>Календари</h3>
+          <p>Корпоративная полиграфия для партнёров</p>
+          <div class="go">Смотреть все примеры →</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head"><span class="idx">02</span><h2>Контент и коммуникации</h2></div>
+    <p class="sec-sub">Референсы, коммуникация с иллюстраторами, адаптация под tone of voice бренда.</p>
+    <div class="gallery wide">
+
+      <a class="gcard wide reveal" href="https://disk.yandex.ru/d/Ht7WaQJOqqVf9w" target="_blank" rel="noopener">
+        <img class="thumb" src="https://i.ibb.co/B5WLLPM4/image.jpg" alt="Анонсы продуктов">
+        <div class="body">
+          <div class="role">Роль: постановка ТЗ, подбор референсов</div>
+          <h3>Анонсы продуктов</h3>
+          <p>Визуальные анонсы новинок для соцсетей и маркетплейсов</p>
+          <div class="go">Смотреть все примеры →</div>
+        </div>
+      </a>
+
+      <a class="gcard wide reveal" href="https://disk.yandex.ru/d/dt6Pi7dMWhF78w" target="_blank" rel="noopener">
+        <img class="thumb" src="https://i.ibb.co/hxKG1Kyz/image.jpg" alt="Книги рецептов">
+        <div class="body">
+          <div class="role">Роль: постановка ТЗ, координация с иллюстратором</div>
+          <h3>Книги рецептов</h3>
+          <p>Для мультиварок и су-вид — от концепции до вёрстки</p>
+          <div class="go">Смотреть все примеры →</div>
+        </div>
+      </a>
+
+      <a class="gcard wide reveal" href="https://disk.yandex.ru/i/oV6cEXS2AYBAhg" target="_blank" rel="noopener">
+        <img class="thumb" src="https://i.ibb.co/LzQJTsXn/email.jpg" alt="Email-рассылка">
+        <div class="body">
+          <div class="role">Роль: постановка ТЗ, вёрстка макета</div>
+          <h3>Email-рассылки</h3>
+          <p>Промо-рассылки с адаптацией под сегменты аудитории</p>
+          <div class="go">Смотреть все примеры →</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div class="eyebrow">на связи</div>
+    <h2>Расскажите о вакансии — отвечу в тот же день</h2>
+    <div class="contact-grid">
+      <div class="contact-links">
+        <a href="mailto:ekhorosheva@mail.ru">ekhorosheva@mail.ru</a>
+        <a href="tel:+79045008444">+7 (904) 500-84-44</a>
+        <a href="https://ekhorosheva1105-cyber.github.io/elenakhorosheva.github.io" target="_blank" rel="noopener">Полное портфолио →</a>
+      </div>
+      <a class="btn btn-primary" href="mailto:ekhorosheva@mail.ru">Написать письмо</a>
+    </div>
+    <div class="foot-note">РОСТОВ-НА-ДОНУ · ГОТОВА К ГИБРИДНОМУ И УДАЛЁННОМУ ФОРМАТУ</div>
+  </div>
+</footer>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:0.15});
+  els.forEach(el=>io.observe(el));
+</script>
+
+</body>
+</html>
